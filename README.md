@@ -2,6 +2,13 @@
 ## Pré-requis: node v24+ 
 ```
 cd ./front/bar-a-livre-front
+```
+## si PC entreprise
+```
+npm config set strict-ssl false
+```
+## puis
+```
 npm i
 ng serve
 
@@ -13,7 +20,12 @@ ng serve
 ## Pré-requis: jdk 21
 ```
 cd ./back
-gradle bootRun
+.\set-env.ps1
+.\gradlew.bat bootRun
+```
+## Pour recompiler le back après une modif
+```
+.\gradlew clean build -x test
 
 ```
 
@@ -23,4 +35,9 @@ Executer dans la base les scripts Init_DB.sql et 1-migration.sql présent dans .
 
 
 # Documentation APi Swagger
-http://localhost:8080/swagger-ui/index.html
+http://localhost:8080/swagger-ui/index.html*
+
+# Docker
+## Depuis la racine
+docker compose build --no-cache
+docker compose up

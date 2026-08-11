@@ -1,0 +1,69 @@
+services:
+  sqlserver:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    container_name: baralivres-db
+
+    environment:
+      ACCEPT_EULA: ${ACCEPT_EULA}
+      MSSQL_SA_PASSWORD: ${MSSQL_SA_PASSWORD}
+
+    ports:
+      - "1433:1433"
+
+    volumes:
+      - sqlserver-data:/var/opt/mssql
+
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "/opt/mssql-tools18/bin/sqlcmd",
+          "-S",
+          "localhost",
+          "-U",
+          "sa",
+          "-P",
+          "NewPassw0rd123!",
+          "-C",
+          "-Q",
+          "SELECT 1"
+        ]
+      interval: 10s
+      timeout: 5s
+      retries: 20
+      start_period: 30s
+
+  backend:
+    build:
+      context: ./back
+
+    container_name: baralivres-api
+
+    depends_on:
+      sqlserver:
+        condition: service_healthy
+
+    command: sh -c "sleep 30 && java -jar app.jar"
+
+    environment:
+      DB_URL: ${DB_URL}
+      DB_USER: ${DB_USER}
+      DB_PASSWORD: ${DB_PASSWORD}
+
+    ports:
+      - "8080:8080"
+
+  frontend:
+    build:
+      context: ./front/bar-a-livre-front
+
+    container_name: baralivres-front
+
+    depends_on:
+      - backend
+
+    ports:
+      - "80:80"
+
+volumes:
+  sqlserver-data:

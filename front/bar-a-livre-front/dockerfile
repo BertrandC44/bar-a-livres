@@ -1,0 +1,26 @@
+# Image de build Angular
+FROM node:22-alpine AS build
+
+# Répertoire de travail
+WORKDIR /app
+
+# Copie des fichiers npm
+COPY package*.json ./
+
+# Désactive temporairement la vérification SSL (PC Entreprise)
+RUN npm config set strict-ssl false
+
+# Installation des dépendances
+RUN npm ci
+
+COPY . .
+
+# Build Angular
+RUN npm run build
+
+FROM nginx:alpine
+
+COPY --from=build /app/dist/bar-a-livre-front/browser /usr/share/nginx/html
+COPY nginx.conf /etc/nginx/conf.d/default.conf
+
+EXPOSE 80

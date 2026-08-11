@@ -20,7 +20,7 @@ CREATE TABLE users (
 
 -- =====================
 -- TABLE CATEGORIE
--- =====================
+-- =====================    
 CREATE TABLE categorie (
     id INT IDENTITY(1,1) PRIMARY KEY,
     nom VARCHAR(50) NOT NULL

@@ -54,7 +54,10 @@ public class SecurityConfig {
     @Bean
     public CorsConfigurationSource corsConfigurationSource() {
         CorsConfiguration config = new CorsConfiguration();
-        config.setAllowedOrigins(List.of("http://localhost:4200"));
+        config.setAllowedOriginPatterns(List.of(
+        "http://localhost",
+        "http://localhost:*"
+        ));
         config.setAllowedMethods(List.of("GET", "POST", "PUT", "DELETE", "OPTIONS"));
         config.setAllowedHeaders(List.of("*"));
         config.setAllowCredentials(true);
@@ -63,6 +66,7 @@ public class SecurityConfig {
         source.registerCorsConfiguration("/**", config);
         return source;
     }
+
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         http
@@ -78,6 +82,7 @@ public class SecurityConfig {
                 )
                 .authorizeHttpRequests(auth ->
                         auth
+                                .requestMatchers("/test").permitAll()
                                 .requestMatchers("/swagger-ui/**").permitAll()
                                 .requestMatchers("/v3/api-docs/**").permitAll()
 
@@ -89,8 +94,8 @@ public class SecurityConfig {
                                 .requestMatchers(HttpMethod.DELETE, "/api/books/{isbn}").hasRole("ADMIN")
 
                                 .requestMatchers(HttpMethod.GET,"/api/loans/my").hasRole("USER")
-                               .requestMatchers(HttpMethod.GET,"/api/loans").hasRole("LIBRARIAN")
-                               .requestMatchers(HttpMethod.POST, "/api/loans").hasRole("USER")
+                                .requestMatchers(HttpMethod.GET,"/api/loans").hasRole("LIBRARIAN")
+                                .requestMatchers(HttpMethod.POST, "/api/loans").hasRole("USER")
                                 .requestMatchers(HttpMethod.PUT, "/api/loans/{id}/return").hasRole("LIBRARIAN")
 
                                 .requestMatchers(HttpMethod.POST, "/api/books/{id}/ratings").permitAll()

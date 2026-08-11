@@ -4,7 +4,6 @@ import fr.eni.baralivre.back.dto.LivreDTO;
 import fr.eni.baralivre.back.service.LivreService;
 import jakarta.validation.Valid;
 import org.springframework.data.domain.Page;
-import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.http.ResponseEntity;
 import lombok.AllArgsConstructor;
 import org.springframework.http.HttpStatus;
@@ -15,6 +14,7 @@ import java.util.Optional;
 
 @AllArgsConstructor
 
+@CrossOrigin(origins = {"http://localhost","http://localhost:4200", "http://localhost:8080"})
 @RestController
 @RequestMapping("/api")
 public class LivreController {
@@ -25,6 +25,8 @@ public class LivreController {
     public ResponseEntity<?> findAllBooks(
             @RequestParam(defaultValue = "0") int page,
             @RequestParam(defaultValue = "20") int size) {
+
+        System.out.println(">>> LIVRE CONTROLLER APPELE");
 
         Page<LivreDTO> livres = livreService.findAllLivre(page, size);
         if (livres.isEmpty()) {
