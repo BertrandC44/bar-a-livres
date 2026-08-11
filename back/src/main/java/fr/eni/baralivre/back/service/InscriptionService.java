@@ -36,7 +36,9 @@ public class InscriptionService {
                 .password(passwordEncoder.encode(userDTO.getPassword()))
                 .role(roleRepository.findByLabel("USER"))
                 .build();
-        userRepository.save(newUser);
+                System.out.println("AVANT SAVE : " + userDTO.getEmail());
+        User saved = userRepository.save(newUser);
+        System.out.println("APRES SAVE ID = " + saved.getId());
         return true;
     }
 }

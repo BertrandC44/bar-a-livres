@@ -21,13 +21,13 @@ ng serve
 ```
 cd ./back
 .\set-env.ps1
-.\gradlew.bat bootRun
 ```
 ## Pour recompiler le back après une modif
 ```
 .\gradlew clean build -x test
 
 ```
+.\gradlew.bat bootRun
 
 #Setup base de données
 ## Pré-requis SQL SERVER
@@ -38,6 +38,14 @@ Executer dans la base les scripts Init_DB.sql et 1-migration.sql présent dans .
 http://localhost:8080/swagger-ui/index.html*
 
 # Docker
+Lancer Docker Desktop
+
 ## Depuis la racine
+(docker compose down au besoin)
 docker compose build --no-cache
-docker compose up
+docker compose up -d
+
+## Logs de l'appli
+(docker compose down au besoin)
+
+http://localhost:80
