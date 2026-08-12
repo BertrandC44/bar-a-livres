@@ -10,8 +10,8 @@ import {AuthService} from './auth-service';
 export class BookService {
 
   private readonly http = inject(HttpClient);
-  private readonly apiUrl = 'http://localhost:8080/api/books';
-  private readonly apiUrlloans = 'http://localhost:8080/api/loans';
+  private readonly apiUrl = '/api/books';
+  private readonly apiUrlloans = '/api/loans';
 
   private auth = inject(AuthService);
 
@@ -34,7 +34,7 @@ export class BookService {
       params.categorieIds = categorieIds;
     }
 
-    return this.http.get<any>('http://localhost:8080/api/books/search', { params });
+    return this.http.get<any>('/api/books/search', { params });
   }
 
   findByIsbn(isbn: string): Observable<LivreDTO> {

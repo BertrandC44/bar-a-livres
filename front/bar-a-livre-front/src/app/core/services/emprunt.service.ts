@@ -10,7 +10,7 @@ import {AuthService} from './auth-service';
 export class EmpruntService {
 
   private readonly http = inject(HttpClient);
-  private readonly apiUrl = 'http://localhost:8080/api/loans';
+  private readonly apiUrl = '/api/loans';
   private readonly auth = inject(AuthService);
   findAll(page: number = 0, size: number = 20): Observable<EmpruntModel[]> {
 

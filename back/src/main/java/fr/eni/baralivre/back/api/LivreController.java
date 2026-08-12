@@ -14,7 +14,7 @@ import java.util.Optional;
 
 @AllArgsConstructor
 
-@CrossOrigin(origins = {"http://localhost","http://localhost:4200", "http://localhost:8080"})
+// @CrossOrigin(origins = {"http://localhost","http://localhost:4200", "http://localhost:8080"})
 @RestController
 @RequestMapping("/api")
 public class LivreController {

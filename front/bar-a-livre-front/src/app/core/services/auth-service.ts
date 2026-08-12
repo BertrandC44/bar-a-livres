@@ -39,7 +39,7 @@ export class AuthService {
 
   public login(username: string,password: string ) {
     return this.http
-      .post<HttpResponse<{token:string}>>('http://localhost:8080/api/v1/auth/signin', {
+      .post<HttpResponse<{token:string}>>('/api/v1/auth/signin', {
           "email": username,
           "password": password
         },{ observe: 'response' }
@@ -58,7 +58,7 @@ export class AuthService {
 
   public signUp(username: string, password: string, lastName: string, firstName: string) {
     try {
-      this.http.post<HttpResponse<string>>('http://localhost:8080/api/v1/auth/signup', {
+      this.http.post<HttpResponse<string>>('/api/v1/auth/signup', {
           email:username,
           password: password,
           nom: lastName,

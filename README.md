@@ -46,6 +46,7 @@ docker compose build --no-cache
 docker compose up -d
 
 ## Logs de l'appli
-(docker compose down au besoin)
+docker ps
+docker logs -f baralivres-api
 
 http://localhost:80
